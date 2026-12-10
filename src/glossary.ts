@@ -31,6 +31,10 @@ export const glossary = {
     en: 'Individuation is the ongoing process of becoming more distinct and integrated as a person. In Jung’s model, it involves a changing relationship between conscious and unconscious aspects of the psyche, not achieving perfection.',
     bg: 'Индивидуацията е продължителен процес на изграждане на по-цялостна и индивидуална личност. В модела на Юнг тя включва променящата се връзка между съзнателните и несъзнаваните страни на психиката, а не постигане на съвършенство.',
   },
+  transcendentFunction: {
+    en: 'Jung’s term for a psychological process through which a new position may emerge from sustained engagement with opposing tendencies. It does not mean simply choosing one side or settling for a compromise.',
+    bg: 'Понятие на Юнг за психологически процес, чрез който от продължителното взаимодействие между противоположни тенденции може да се появи нова позиция. Това не означава просто да изберем едната страна или да постигнем компромис.',
+  },
   libido: {
     en: 'Jung used “libido” more broadly than Freud, to describe psychic energy or motivation invested in different areas of life. It is a theoretical concept, not a measurable physical substance.',
     bg: 'Юнг използва „либидо“ по-широко от Фройд — като понятие за психична енергия или мотивация, вложена в различни области на живота. Това е теоретично понятие, а не измерима физическа субстанция.',

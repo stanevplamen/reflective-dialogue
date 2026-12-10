@@ -12,6 +12,7 @@ import EightCupsBetweenArticle from './EightCupsBetweenArticle'
 import BgEightCupsBetweenArticle from './BgEightCupsBetweenArticle'
 import SkeletonMaidenArticle from './SkeletonMaidenArticle'
 import BgSkeletonMaidenArticle from './BgSkeletonMaidenArticle'
+import ThreeOfSwordsArticle from './ThreeOfSwordsArticle'
 
 const LANGUAGE_PREFERENCE_KEY = 'preferred-language'
 
@@ -60,8 +61,16 @@ export default function App() {
   useEffect(() => {
     if (language === null) return
     const isSkeletonMaidenArticle = location.pathname === '/insights/skeleton-and-maiden-transformation'
+    const isThreeOfSwordsArticle = location.pathname === '/insights/three-of-swords-truth-breaks-through'
     document.documentElement.lang = language === 'BG' ? 'bg' : language === 'DE' ? 'de' : 'en'
-    const article = location.pathname === '/insights/tarot-without-fortune-telling'
+    const article = isThreeOfSwordsArticle
+      ? {
+          title: language === 'BG' ? 'Тройка мечове: когато истината излезе наяве' : 'The Three of Swords: When the Truth Breaks Through',
+          description: language === 'BG'
+            ? 'Юнгианска перспектива към болезненото осъзнаване, психологическото напрежение и появата на нова гледна точка.'
+            : 'A Jungian perspective on painful realisation, psychological tension and the emergence of a new perspective.',
+        }
+      : location.pathname === '/insights/tarot-without-fortune-telling'
       ? {
           title: language === 'BG' ? 'Таро без гадания: подход за размисъл' : 'Tarot Without Fortune-Telling: A Reflective Approach',
           description: language === 'BG'
@@ -123,10 +132,12 @@ export default function App() {
     setMeta('meta[property="og:title"]', 'content', pageTitle)
     setMeta('meta[property="og:description"]', 'content', pageDescription)
     setMeta('meta[property="og:type"]', 'content', isArticle ? 'article' : 'website')
-    setMeta('meta[property="og:locale"]', 'content', language === 'BG' ? 'bg_BG' : 'en_US')
+    setMeta('meta[property="og:locale"]', 'content', language === 'BG' && !isThreeOfSwordsArticle ? 'bg_BG' : 'en_US')
     setMeta('meta[name="twitter:title"]', 'content', pageTitle)
     setMeta('meta[name="twitter:description"]', 'content', pageDescription)
-    const articleImage = isEightOfCupsArticle
+    const articleImage = isThreeOfSwordsArticle
+      ? { src: '/images/three-of-swords-botanical-heart-and-swords.png', alt: 'A botanical heart pierced by three swords among red leaves and a pale blossom' }
+      : isEightOfCupsArticle
       ? { src: '/images/eight-of-cups-moonlit-journey.jpg', alt: 'Original illustration of eight cups and a winding path beneath the moon' }
       : isSkeletonMaidenArticle
         ? { src: '/images/death-card-sweet-twilight.png', alt: 'A skeleton carries a woman in a red dress across a barren landscape beneath the Sun and Moon; a snake emerges from a skull.' }
@@ -173,6 +184,7 @@ export default function App() {
           <Route element={language === 'BG' ? <BgToniWolffArticle /> : <ToniWolffArticle />} path="/insights/toni-wolff-four-queens" />
           <Route element={language === 'BG' ? <BgEightOfCupsArticle /> : <EightOfCupsArticle />} path="/insights/eight-of-cups-psychic-investment" />
           <Route element={language === 'BG' ? <BgEightCupsBetweenArticle /> : <EightCupsBetweenArticle />} path="/insights/eight-of-cups-between-identities" />
+          <Route element={<ThreeOfSwordsArticle language={language === 'BG' ? 'BG' : 'EN'} />} path="/insights/three-of-swords-truth-breaks-through" />
           <Route element={language === 'BG' ? <BgSkeletonMaidenArticle /> : <SkeletonMaidenArticle />} path="/insights/skeleton-and-maiden-transformation" />
           <Route element={language === 'BG' ? <BgFAQPage /> : <FAQPage />} path="/faq" />
           <Route element={language === 'BG' ? <BgBookingPage /> : <BookingPage />} path="/book-a-session" />
