@@ -48,6 +48,7 @@ img { max-width: 100%; display: block; }
 .button { min-height: 50px; padding: 0 23px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; border: 0; font-size: 14px; font-weight: 500; transition: background-color 180ms ease; }
 .button-primary { background: var(--clay); color: #fffdfa; }
 .button-primary:hover { background: #7e3d2e; }
+.button-primary span { color: #fffdfa; -webkit-text-fill-color: #fffdfa; }
 .button span, .text-link span { font-size: 19px; line-height: 1; }
 .header-book { min-width: 164px; }
 .header-book.booking-active { background: #7e3d2e; }
@@ -118,14 +119,37 @@ img { max-width: 100%; display: block; }
 
 .content-section, .principles-section, .faq-section { padding-block: var(--section-space); }
 .content-section .steps-list, .principles-section .steps-list { max-width: 930px; }
-.service-section { padding-block: var(--section-space); }
-.service-card { padding: 0; border: 0; background: transparent; }
-.service-card h2 { margin: 24px 0 20px; font: 400 clamp(32px, 4.5vw, 57px)/1.2 var(--serif); }
-.service-description { max-width: 850px; color: var(--muted); font-size: 17px; line-height: 1.8; }
-.service-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px 32px; margin: 32px 0; font-size: 15px; }
-.service-facts strong { color: var(--clay); }
-.service-option { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: baseline; gap: 12px; }
-.disclaimer { margin: 31px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.service-banner { display: flex; align-items: center; min-height: 390px; padding-block: clamp(56px, 8vw, 104px); background-color: #f7f3ea; background-image: linear-gradient(90deg, rgba(248, 245, 238, .95) 0%, rgba(248, 245, 238, .89) 52%, rgba(248, 245, 238, .4) 100%), url('/images/service-one-card.png'); background-position: center; background-size: cover; }
+.service-banner-content { max-width: 1440px; }
+.service-banner .section-label { margin-bottom: 20px; }
+.service-banner h1 { max-width: 780px; margin: 0 0 22px; font: 400 clamp(42px, 5vw, 66px)/1.12 var(--serif); }
+.service-banner p { max-width: 760px; margin: 0; color: #514e46; font-size: 17px; line-height: 1.8; }
+.service-section { padding-block: clamp(42px, 6vw, 82px); background: #f7f3ea; }
+.service-card { padding: clamp(24px, 4vw, 52px); border: 1px solid rgba(217, 212, 201, .7); border-radius: 20px; background: rgba(252, 250, 245, .94); box-shadow: 0 14px 40px rgba(48, 46, 39, .08); }
+.service-card > h1 { margin: 0 0 28px; font: 400 clamp(32px, 4vw, 46px)/1.2 var(--serif); }
+.service-session-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(210px, .58fr); gap: 24px; align-items: stretch; }
+.service-session-option { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .36); }
+.service-session-option-primary { border-color: #b98f96; background: rgba(151, 78, 58, .055); }
+.service-session-heading { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: start; gap: 12px; margin-bottom: 22px; }
+.service-icon { width: 32px; height: 32px; flex: 0 0 auto; stroke: #876451; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.service-session-heading h2, .service-session-note h2, .service-benefits h2 { margin: 0; font: 500 17px/1.35 var(--sans); }
+.service-session-heading p, .service-session-note p, .service-benefits p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.service-session-heading > strong { color: #49232f; font-size: 22px; line-height: 1.2; white-space: nowrap; }
+.service-session-button { width: 100%; min-height: 48px; justify-content: space-between; border: 1px solid #562d3c; border-radius: 11px; background: #562d3c; font-size: 14px; }
+.service-session-button:hover { background: #43212e; }
+.service-session-button span { color: #fffdfa; -webkit-text-fill-color: #fffdfa; }
+.service-session-button-outline { color: var(--ink); -webkit-text-fill-color: var(--ink); background: transparent; }
+.service-session-button-outline:hover { color: #fffdfa; -webkit-text-fill-color: #fffdfa; }
+.service-session-button-outline span { color: #562d3c; -webkit-text-fill-color: #562d3c; }
+.service-session-button-outline:hover span { color: #fffdfa; -webkit-text-fill-color: #fffdfa; }
+.service-session-note { display: flex; flex-direction: column; justify-content: center; padding: 20px 0 20px 30px; border-left: 1px solid var(--line); }
+.service-session-note .service-icon { margin-bottom: 16px; }
+.service-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 40px; }
+.service-benefits article { display: flex; align-items: center; gap: 20px; min-width: 0; padding: 8px 26px; }
+.service-benefits article:first-child { padding-left: 0; }
+.service-benefits article + article { border-left: 1px solid var(--line); }
+.service-benefits h2 { font-size: 16px; }
+.service-benefits p { font-size: 13px; }
 .service-section + .topics-section { margin-top: 0; }
 .principles-section .step-row { grid-template-columns: 80px 1fr; }
 .about-background { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper-light); }
@@ -201,6 +225,11 @@ img { max-width: 100%; display: block; }
   .language-switch { align-self: flex-start; }
   .home-hero { min-height: 680px; }
   .hero-content h1 { max-width: 700px; }
+  .service-session-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-session-note { grid-column: 1 / -1; display: grid; grid-template-columns: 38px auto 1fr; align-items: center; gap: 10px 14px; padding: 20px 0 0; border-top: 1px solid var(--line); border-left: 0; }
+  .service-session-note .service-icon { margin: 0; }
+  .service-session-note p { margin: 0; }
+  .service-benefits article { gap: 14px; padding-inline: 16px; }
 }
 
 @media (max-width: 640px) {
@@ -236,8 +265,21 @@ img { max-width: 100%; display: block; }
   .step-row { grid-template-columns: 43px 1fr; gap: 14px; padding-block: 26px; }
   .step-row h3 { font-size: 24px; }
   .step-row p { font-size: 14px; }
-  .service-card { padding: 0; }
-  .service-facts { grid-template-columns: 1fr; gap: 12px; }
+  .service-card { padding: clamp(20px, 6vw, 32px); }
+  .service-session-layout { grid-template-columns: 1fr; gap: 14px; }
+  .service-session-option { padding: 20px; }
+  .service-session-heading { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 9px; }
+  .service-session-heading .service-icon { width: 28px; height: 28px; }
+  .service-session-heading h2 { font-size: 15px; }
+  .service-session-heading p { font-size: 13px; }
+  .service-session-heading > strong { font-size: 19px; }
+  .service-session-note { grid-column: auto; grid-template-columns: 32px 1fr; padding: 18px 0 0; }
+  .service-session-note .service-icon { width: 28px; height: 28px; }
+  .service-session-note p { grid-column: 2; }
+  .service-benefits { grid-template-columns: 1fr; margin-top: 24px; }
+  .service-benefits article, .service-benefits article:first-child { padding: 17px 0; }
+  .service-benefits article + article { border-top: 1px solid var(--line); border-left: 0; }
+  .service-benefits article .service-icon { width: 30px; height: 30px; }
   .booking-section { grid-template-columns: 1fr; gap: 42px; }
   .booking-overview h2 { margin-block: 22px 28px; }
   .booking-duration { margin-bottom: 30px; }
@@ -295,13 +337,7 @@ img { max-width: 100%; display: block; }
 .method-band-bg .method-band-inner > div { max-width: 720px; }
 @media (max-width: 640px) { .method-band-bg { background-image: linear-gradient(rgba(232, 235, 226, .9), rgba(232, 235, 226, .74)), url('/images/reflection-notebook.jpg'); background-position: 65% 72%; } }
 
-.service-section {
-  background-color: #f7f3ea;
-  background-image: linear-gradient(90deg, rgba(248, 245, 238, .94) 0%, rgba(248, 245, 238, .9) 52%, rgba(248, 245, 238, .48) 100%), url('/images/service-one-card.png');
-  background-position: center;
-  background-size: cover;
-}
-@media (max-width: 640px) { .service-section { background-image: linear-gradient(rgba(248, 245, 238, .92), rgba(248, 245, 238, .82)), url('/images/service-one-card.png'); background-position: 65% center; } }
+@media (max-width: 640px) { .service-banner { min-height: 0; background-image: linear-gradient(rgba(248, 245, 238, .92), rgba(248, 245, 238, .82)), url('/images/service-one-card.png'); background-position: 65% center; } }
 
 .method-page-hero {
   background-image: linear-gradient(90deg, rgba(247, 243, 234, .97) 0%, rgba(247, 243, 234, .9) 53%, rgba(247, 243, 234, .44) 100%), url('/images/method-abstract.png');

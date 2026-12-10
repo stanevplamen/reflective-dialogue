@@ -110,21 +110,31 @@ export function Header({ language, onLanguageChange }: { language: Language; onL
 
 export function Footer({ language = 'EN' }: { language?: Language }) {
   const bg = language === 'BG'
+  const footerNavigationLabels: Record<string, string> = {
+    '/how-it-works': 'Как протича',
+    '/services': 'Услуги',
+    '/the-method': 'Методът',
+    '/about': 'За мен',
+    '/blog': 'Блог',
+    '/faq': 'Въпроси',
+  }
+  const scrollToTop = () => window.scrollTo(0, 0)
+
   return (
     <footer className="site-footer">
       <div className="footer-main wrap">
         <div>
-          <Link className="footer-brand" to="/">{bg ? <>Психологически<br />проективен коучинг</> : <>Psychological<br />Projective Coaching</>}</Link>
+          <Link className="footer-brand" onClick={scrollToTop} to="/">{bg ? <>Психологически<br />проективен коучинг</> : <>Psychological<br />Projective Coaching</>}</Link>
           <p>{bg ? <>Психология в основата.<br />Символика като вдъхновение.<br />Разговорът като път към нови перспективи.</> : <>Grounded in psychology.<br />Inspired by symbolism. Guided by conversation.</>}</p>
         </div>
         <div className="footer-links">
           <span className="eyebrow">{bg ? 'Разгледайте' : 'Explore'}</span>
-          {navigation.slice(1).map(({ label, path }, index) => <Link key={path} to={path}>{bg ? ['Как протича', 'Услуги', 'Методът', 'За мен', 'Блог', 'Въпроси'][index] : label}</Link>)}
+          {navigation.slice(1).map(({ label, path }) => <Link key={path} onClick={scrollToTop} to={path}>{bg ? footerNavigationLabels[path] : label}</Link>)}
         </div>
         <div className="footer-note">
           <span className="eyebrow">{bg ? 'Пространство за пауза' : 'A space to pause'}</span>
           <p>{bg ? <>Различна гледна точка.<br />Разговор, за който си струва да отделите време.</> : <>A different perspective.<br />A conversation worth making space for.</>}</p>
-          <Link className="text-link" to="/book-a-session">{bg ? 'Запазете сесия' : 'Book a session'} <span aria-hidden="true">↗</span></Link>
+          <Link className="text-link" onClick={scrollToTop} to="/book-a-session">{bg ? 'Запазете сесия' : 'Book a session'} <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
       <div className="footer-bottom wrap"><span>© 2026 Psychological Projective Coaching</span><span>{bg ? 'Онлайн · Индивидуално · Размисъл, не предсказание' : 'Online · One-to-one · Reflection, not prediction'}</span></div>
@@ -161,25 +171,72 @@ export function NumberedSteps({ items }: { items: { number: string; title: strin
   )
 }
 
-export function ServiceCard() {
+export function ServiceIcon({ name }: { name: 'clock' | 'calendar' | 'laptop' | 'lock' | 'leaf' }) {
   return (
-    <article className="service-card">
-      <SectionLabel>WHAT I OFFER</SectionLabel>
-      <h2>Individual online coaching session</h2>
-      <p className="service-description">You bring a situation, decision, recurring pattern, or question about yourself. We clarify what is most relevant, use tarot images as prompts where they help, and connect what emerges back to your everyday life. Nothing about the session requires you to believe in tarot.</p>
-      <div className="service-facts">
-        <div className="service-option"><strong>€65</strong><span>First session · 60 minutes</span></div>
-        <div className="service-option"><strong>€50</strong><span>Follow-up session · 45 minutes</span></div>
-        <span>Online · one-to-one</span><span>Single session, no package required</span>
-      </div>
-      <BookingButton />
-      <p className="disclaimer">Coaching is not psychotherapy, psychological assessment or diagnosis, and not a substitute for appropriate professional care. Sessions do not predict the future or tell you what to do.</p>
-    </article>
+    <svg aria-hidden="true" className={`service-icon service-icon-${name}`} fill="none" viewBox="0 0 32 32">
+      {name === 'clock' && <><circle cx="16" cy="16" r="11" /><path d="M16 9v7l5 3" /></>}
+      {name === 'calendar' && <><rect x="5" y="7" width="22" height="21" rx="2" /><path d="M10 4v6M22 4v6M5 13h22" /></>}
+      {name === 'laptop' && <><rect x="7" y="5" width="18" height="17" rx="1" /><path d="M3 26h26l-2-4H5l-2 4Z" /></>}
+      {name === 'lock' && <><rect x="6" y="14" width="20" height="15" rx="2" /><path d="M10 14V9a6 6 0 0 1 12 0v5M16 20v3" /><circle cx="16" cy="20" r="1" /></>}
+      {name === 'leaf' && <><path d="M27 5C14 5 6 9 6 18a8 8 0 0 0 8 8c9 0 13-8 13-21Z" /><path d="M4 29c4-8 9-13 18-18" /></>}
+    </svg>
   )
 }
 
-export function BookingButton({ children = 'Book a session' }: { children?: React.ReactNode }) {
-  return <Link className="button button-primary" to="/book-a-session">{children}<span aria-hidden="true">↗</span></Link>
+export function ServiceBanner({ language = 'EN' }: { language?: Language }) {
+  const isBulgarian = language === 'BG'
+  return (
+    <section className="service-banner">
+      <div className="wrap service-banner-content">
+        <SectionLabel>{isBulgarian ? 'КАКВО ПРЕДЛАГАМ' : 'WHAT I OFFER'}</SectionLabel>
+        <h1>{isBulgarian ? 'Индивидуална онлайн коучинг сесия' : 'Individual online coaching session'}</h1>
+        <p>{isBulgarian
+          ? 'Донесете ситуация, решение, повтарящ се модел или въпрос за себе си. Заедно изясняваме най-важното, използваме образите на таро като отправна точка, когато са полезни, и свързваме прозренията с ежедневието ви. Не е необходимо да вярвате в таро.'
+          : 'Bring a situation, decision, recurring pattern, or question about yourself. Together, we clarify what matters most, use tarot images as prompts where helpful, and connect what emerges to your everyday life. You do not need to believe in tarot.'}</p>
+      </div>
+    </section>
+  )
+}
+
+export function ServiceCard({ language = 'EN' }: { language?: Language }) {
+  const isBulgarian = language === 'BG'
+  return (
+    <div className="service-card">
+      <h1>{isBulgarian ? 'Изберете своята сесия' : 'Choose your session'}</h1>
+      <div className="service-session-layout">
+        <article className="service-session-option service-session-option-primary">
+          <div className="service-session-heading">
+            <ServiceIcon name="clock" />
+            <div><h2>{isBulgarian ? 'Първа сесия' : 'First session'}</h2><p>{isBulgarian ? '60 минути · за нови клиенти' : '60 minutes · for new clients'}</p></div>
+            <strong>{isBulgarian ? '65 €' : '€65'}</strong>
+          </div>
+          <BookingButton arrow="→" className="service-session-button">{isBulgarian ? 'Запазете първа сесия' : 'Book first session'}</BookingButton>
+        </article>
+        <article className="service-session-option">
+          <div className="service-session-heading">
+            <ServiceIcon name="clock" />
+            <div><h2>{isBulgarian ? 'Последваща сесия' : 'Follow-up session'}</h2><p>{isBulgarian ? '45 минути · за настоящи клиенти' : '45 minutes · for returning clients'}</p></div>
+            <strong>{isBulgarian ? '50 €' : '€50'}</strong>
+          </div>
+          <BookingButton arrow="→" className="service-session-button service-session-button-outline">{isBulgarian ? 'Запазете последваща сесия' : 'Book follow-up session'}</BookingButton>
+        </article>
+        <aside className="service-session-note">
+          <ServiceIcon name="calendar" />
+          <h2>{isBulgarian ? 'Онлайн, индивидуално' : 'Online, one-to-one'}</h2>
+          <p>{isBulgarian ? 'Без пакет и обвързване.' : 'No package or commitment.'}</p>
+        </aside>
+      </div>
+      <div className="service-benefits">
+        <article><ServiceIcon name="laptop" /><div><h2>{isBulgarian ? 'Удобно онлайн' : 'Convenient online'}</h2><p>{isBulgarian ? 'От всяко място, където се чувствате добре.' : 'Join from wherever you feel comfortable.'}</p></div></article>
+        <article><ServiceIcon name="lock" /><div><h2>{isBulgarian ? 'Сигурна и уважителна среда' : 'A safe, respectful space'}</h2><p>{isBulgarian ? 'Без осъждане, без прогнози за бъдещето.' : 'No judgement and no predictions.'}</p></div></article>
+        <article><ServiceIcon name="leaf" /><div><h2>{isBulgarian ? 'Фокус върху вас' : 'Focused on you'}</h2><p>{isBulgarian ? 'Яснота, нова перспектива и конкретни стъпки.' : 'Clarity, fresh perspectives, and practical steps.'}</p></div></article>
+      </div>
+    </div>
+  )
+}
+
+export function BookingButton({ children = 'Book a session', className = '', arrow = '↗' }: { children?: React.ReactNode; className?: string; arrow?: string }) {
+  return <Link className={`button button-primary${className ? ` ${className}` : ''}`} to="/book-a-session">{children}<span aria-hidden="true">{arrow}</span></Link>
 }
 
 export function SetmoreBookingPanel({ language = 'EN' }: { language?: Language }) {
@@ -206,7 +263,7 @@ export function BookingCTA() {
     <section className="booking-cta">
       <div className="wrap booking-cta-inner">
         <div><SectionLabel>A CONVERSATION WORTH MAKING SPACE FOR</SectionLabel><h2>A space to pause and explore.</h2><p>You do not need a perfectly formulated question. We can find the focus together.</p></div>
-        <div className="booking-cta-action"><BookingButton /><span>45 minutes · €50 · Online</span></div>
+        <div className="booking-cta-action"><BookingButton /><span>Online · one-to-one</span></div>
       </div>
     </section>
   )

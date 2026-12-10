@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
-import { ArticleDate, BookingButton, BookingCTA, FAQAccordion, InternalLink, NumberedSteps, PageHero, SectionLabel, ServiceCard, SetmoreBookingPanel } from './components'
+import { ArticleDate, BookingButton, BookingCTA, FAQAccordion, InternalLink, NumberedSteps, PageHero, SectionLabel, ServiceBanner, ServiceCard, SetmoreBookingPanel } from './components'
 import { steps, topics } from './content'
 
 function InfoStrip() {
-  return <div className="info-strip"><span><i aria-hidden="true">◉</i> Online, one-to-one sessions</span><b aria-hidden="true">·</b><span><i aria-hidden="true">◷</i> 45 minutes · €50</span><b aria-hidden="true">·</b><span><i aria-hidden="true">○</i> Reflection, not prediction</span></div>
+  return <div className="info-strip"><span><i aria-hidden="true">◉</i> Online, one-to-one sessions</span><b aria-hidden="true">·</b><span><i aria-hidden="true">○</i> Reflection, not prediction</span></div>
 }
 
 function SplitIntro({ label, title, text, link, linkText, background = false }: { label: string; title: string; text: string; link?: string; linkText?: string; background?: boolean }) {
@@ -25,7 +25,6 @@ export function HomePage() {
           <p className="hero-subtitle">Find clarity.<br />Open up new possibilities.</p>
           <p className="hero-description">If something in your life feels unclear, stuck, or difficult to make sense of, this is a dedicated space to step back and explore it. See your situation from a new perspective and discover new ways of responding.</p>
           <div className="hero-actions"><BookingButton /><Link className="text-link" to="/how-it-works">How it works <span aria-hidden="true">↗</span></Link></div>
-          <p className="hero-meta">Individual online session · 45 minutes · €50</p>
         </div>
       </section>
       <InfoStrip />
@@ -39,11 +38,11 @@ export function HomePage() {
   )
 }
 export function HowItWorksPage() {
-  return <><PageHero className="how-works-page-hero" eyebrow="HOW WE WORK TOGETHER" title="The cards are the starting point. The conversation is where the insight happens." description="We begin with your life—not the cards. You do not need to know anything about tarot or arrive with a perfectly formulated question." /><section className="content-section wrap"><NumberedSteps items={steps} /></section><SplitIntro label="YOUR SESSION, YOUR PACE" title="A focused space for what matters to you." text="Sessions are held online, one-to-one, and last 45 minutes. You can bring a specific question or simply a feeling that something deserves a closer look. We find the focus together." link="/services" linkText="Explore the session" /><BookingCTA /></>
+  return <><PageHero className="how-works-page-hero" eyebrow="HOW WE WORK TOGETHER" title="The cards are the starting point. The conversation is where the insight happens." description="We begin with your life—not the cards. You do not need to know anything about tarot or arrive with a perfectly formulated question." /><section className="content-section wrap"><NumberedSteps items={steps} /></section><SplitIntro label="YOUR SESSION, YOUR PACE" title="A focused space for what matters to you." text="Sessions are held online, one-to-one. You can bring a specific question or simply a feeling that something deserves a closer look. We find the focus together." link="/services" linkText="Explore the session" /><BookingCTA /></>
 }
 
 export function ServicesPage() {
-  return <><section className="service-section"><div className="wrap"><ServiceCard /></div></section><section className="topics-section section-border"><div className="wrap section-heading"><SectionLabel>THINGS PEOPLE BRING</SectionLabel><h2>One question, many possible starting points.</h2></div><div className="wrap topic-grid">{topics.map(([title, text]) => <article className="topic-item" key={title}><h3>{title}</h3><p>{text}</p></article>)}</div></section></>
+  return <><ServiceBanner /><section className="service-section"><div className="wrap"><ServiceCard /></div></section><section className="topics-section section-border"><div className="wrap section-heading"><SectionLabel>THINGS PEOPLE BRING</SectionLabel><h2>One question, many possible starting points.</h2></div><div className="wrap topic-grid">{topics.map(([title, text]) => <article className="topic-item" key={title}><h3>{title}</h3><p>{text}</p></article>)}</div></section></>
 }
 
 export function MethodPage() {
