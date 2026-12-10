@@ -50,6 +50,8 @@ img { max-width: 100%; display: block; }
 .button-primary:hover { background: #7e3d2e; }
 .button-primary span { color: #fffdfa; -webkit-text-fill-color: #fffdfa; }
 .button span, .text-link span { font-size: 19px; line-height: 1; }
+.booking-arrow { width: 18px; height: 18px; flex: 0 0 auto; overflow: visible; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; transition: transform 180ms ease; }
+.button:hover .booking-arrow, .button:focus-visible .booking-arrow, .button:active .booking-arrow, .text-link:hover .booking-arrow, .text-link:focus-visible .booking-arrow, .text-link:active .booking-arrow { transform: translate(2px, -2px); }
 .header-book { min-width: 164px; }
 .header-book.booking-active { background: #7e3d2e; }
 .language-switch, .language-option { display: inline-flex; align-items: center; }
@@ -141,7 +143,8 @@ img { max-width: 100%; display: block; }
 .service-session-button-outline { color: var(--ink); -webkit-text-fill-color: var(--ink); background: transparent; }
 .service-session-button-outline:hover { color: #fffdfa; -webkit-text-fill-color: #fffdfa; }
 .service-session-button-outline span { color: #562d3c; -webkit-text-fill-color: #562d3c; }
-.service-session-button-outline:hover span { color: #fffdfa; -webkit-text-fill-color: #fffdfa; }
+.service-session-button-outline .booking-arrow { color: #562d3c; }
+.service-session-button-outline:hover .booking-arrow { color: #fffdfa; }
 .service-session-note { display: flex; flex-direction: column; justify-content: center; padding: 20px 0 20px 30px; border-left: 1px solid var(--line); }
 .service-session-note .service-icon { margin-bottom: 16px; }
 .service-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 40px; }

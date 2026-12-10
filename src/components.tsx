@@ -5,6 +5,10 @@ import { glossary, type GlossaryTermKey } from './glossary'
 
 export type Language = 'EN' | 'BG' | 'DE'
 
+export function BookingArrow() {
+  return <svg aria-hidden="true" className="booking-arrow" fill="none" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9" /></svg>
+}
+
 export function ArticleDate({ date, language = 'EN' }: { date: string; language?: Language }) {
   const locale = language === 'BG' ? 'bg-BG' : 'en-GB'
   const publishedLabel = language === 'BG' ? 'Публикувана на' : 'Published'
@@ -97,7 +101,7 @@ export function Header({ language, onLanguageChange }: { language: Language; onL
             ))}
           </nav>
           <Link aria-current={location.pathname === '/book-a-session' ? 'page' : undefined} className={`button button-primary header-book${location.pathname === '/book-a-session' ? ' booking-active' : ''}`} onClick={() => setMenuOpen(false)} to="/book-a-session">
-            {language === 'BG' ? 'Запазете сесия' : 'Book a session'} <span aria-hidden="true">↗</span>
+            {language === 'BG' ? 'Запазете сесия' : 'Book a session'} <BookingArrow />
           </Link>
           <LanguageSelector onChange={onLanguageChange} value={language} />
         </div>
@@ -134,7 +138,7 @@ export function Footer({ language = 'EN' }: { language?: Language }) {
         <div className="footer-note">
           <span className="eyebrow">{bg ? 'Пространство за пауза' : 'A space to pause'}</span>
           <p>{bg ? <>Различна гледна точка.<br />Разговор, за който си струва да отделите време.</> : <>A different perspective.<br />A conversation worth making space for.</>}</p>
-          <Link className="text-link" onClick={scrollToTop} to="/book-a-session">{bg ? 'Запазете сесия' : 'Book a session'} <span aria-hidden="true">↗</span></Link>
+          <Link className="text-link" onClick={scrollToTop} to="/book-a-session">{bg ? 'Запазете сесия' : 'Book a session'} <BookingArrow /></Link>
         </div>
       </div>
       <div className="footer-bottom wrap"><span>© 2026 Psychological Projective Coaching</span><span>{bg ? 'Онлайн · Индивидуално · Размисъл, не предсказание' : 'Online · One-to-one · Reflection, not prediction'}</span></div>
@@ -210,7 +214,7 @@ export function ServiceCard({ language = 'EN' }: { language?: Language }) {
             <div><h2>{isBulgarian ? 'Първа сесия' : 'First session'}</h2><p>{isBulgarian ? '60 минути · за нови клиенти' : '60 minutes · for new clients'}</p></div>
             <strong>{isBulgarian ? '65 €' : '€65'}</strong>
           </div>
-          <BookingButton arrow="→" className="service-session-button">{isBulgarian ? 'Запазете първа сесия' : 'Book first session'}</BookingButton>
+          <BookingButton className="service-session-button">{isBulgarian ? 'Запазете първа сесия' : 'Book first session'}</BookingButton>
         </article>
         <article className="service-session-option">
           <div className="service-session-heading">
@@ -218,7 +222,7 @@ export function ServiceCard({ language = 'EN' }: { language?: Language }) {
             <div><h2>{isBulgarian ? 'Последваща сесия' : 'Follow-up session'}</h2><p>{isBulgarian ? '45 минути · за настоящи клиенти' : '45 minutes · for returning clients'}</p></div>
             <strong>{isBulgarian ? '50 €' : '€50'}</strong>
           </div>
-          <BookingButton arrow="→" className="service-session-button service-session-button-outline">{isBulgarian ? 'Запазете последваща сесия' : 'Book follow-up session'}</BookingButton>
+          <BookingButton className="service-session-button service-session-button-outline">{isBulgarian ? 'Запазете последваща сесия' : 'Book follow-up session'}</BookingButton>
         </article>
         <aside className="service-session-note">
           <ServiceIcon name="calendar" />
@@ -235,8 +239,8 @@ export function ServiceCard({ language = 'EN' }: { language?: Language }) {
   )
 }
 
-export function BookingButton({ children = 'Book a session', className = '', arrow = '↗' }: { children?: React.ReactNode; className?: string; arrow?: string }) {
-  return <Link className={`button button-primary${className ? ` ${className}` : ''}`} to="/book-a-session">{children}<span aria-hidden="true">{arrow}</span></Link>
+export function BookingButton({ children = 'Book a session', className = '' }: { children?: React.ReactNode; className?: string }) {
+  return <Link className={`button button-primary${className ? ` ${className}` : ''}`} to="/book-a-session">{children}<BookingArrow /></Link>
 }
 
 export function SetmoreBookingPanel({ language = 'EN' }: { language?: Language }) {
@@ -246,7 +250,7 @@ export function SetmoreBookingPanel({ language = 'EN' }: { language?: Language }
       <p className="booking-notice">{isBulgarian ? 'Изберете удобно време и завършете записването си чрез Setmore.' : 'Choose an available time and complete your booking through Setmore.'}</p>
       <div className="booking-actions">
         <a className="button button-primary booking-submit" href="https://projectivepractice.setmore.com/services/36d7d03d-6dc7-47fd-8cb0-b627526ac5df" rel="noopener noreferrer" target="_blank">
-          {isBulgarian ? 'Запазете своята сесия' : 'Book Your Session'} <span aria-hidden="true">↗</span>
+          {isBulgarian ? 'Запазете своята сесия' : 'Book Your Session'} <BookingArrow />
         </a>
         <a aria-label={isBulgarian ? 'Сканирайте QR кода, за да запазите сесия в Setmore' : 'Scan the QR code to book your session with Setmore'} className="booking-qr-link" href="https://projectivepractice.setmore.com/services/36d7d03d-6dc7-47fd-8cb0-b627526ac5df" rel="noopener noreferrer" target="_blank">
           <img alt="" className="booking-qr" src="/images/45mqr-code.png" />
