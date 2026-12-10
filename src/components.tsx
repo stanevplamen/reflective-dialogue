@@ -302,5 +302,5 @@ export function FAQAccordion({ limit, language = 'EN' }: { limit?: number; langu
 }
 
 export function InternalLink({ to, children }: { to: string; children: React.ReactNode }) {
-  return <Link className="text-link" to={to}>{children}<span aria-hidden="true">↗</span></Link>
+  return <Link className="text-link" to={to}>{children}<BookingArrow /></Link>
 }

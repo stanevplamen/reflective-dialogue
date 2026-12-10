@@ -70,6 +70,7 @@ img { max-width: 100%; display: block; }
 .page-intro { max-width: 700px; margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 22px); line-height: 1.7; }
 .text-link { width: fit-content; display: inline-flex; align-items: center; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--clay); font-size: 15px; }
 .text-link:hover { color: var(--clay); }
+.text-link .booking-arrow { width: 16px; height: 16px; color: var(--clay); }
 
 .home-hero { min-height: 700px; position: relative; overflow: hidden; display: flex; align-items: center; background: #e7e1d6; }
 .hero-photo { position: absolute; inset: 0; background: url('/images/quiet-reflection.jpg') center 48% / cover no-repeat; }
@@ -386,6 +387,8 @@ img { max-width: 100%; display: block; }
 .article-body blockquote { margin: 2em 0; padding: 1.2em 1.4em; border-left: 3px solid #8b927e; color: var(--ink); background: #e8ebe2; }
 @media (max-width: 640px) { .blog-card { grid-template-columns: 1fr; } .blog-card-art { min-height: 190px; font-size: 112px; } .article-body { font-size: 17px; } }
 @media (max-width: 640px) {
+  .text-link { gap: 9px; }
+  .text-link .booking-arrow { width: 15px; height: 15px; }
   .three-swords-hero { min-height: 450px; }
   .three-swords-hero-image { object-position: 58% center; }
   .three-swords-hero-shade { background: linear-gradient(90deg, rgba(248, 245, 238, .93), rgba(248, 245, 238, .68)), linear-gradient(0deg, rgba(41, 40, 34, .12), transparent 40%); }
