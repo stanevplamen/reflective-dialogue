@@ -167,7 +167,7 @@ img { max-width: 100%; display: block; }
 .booking-overview h2 { max-width: 510px; margin: 28px 0 35px; font: 400 clamp(34px, 4.3vw, 56px)/1.2 var(--serif); }
 .booking-options-heading { margin: 0 0 14px; font-size: 16px; font-weight: 500; }
 .booking-session-options { display: grid; gap: 14px; }
-.booking-session-options .service-option { max-width: 360px; }
+.booking-session-options .service-option { display: flex; align-items: baseline; gap: 12px; max-width: 360px; }
 .booking-price { margin: 0; color: var(--clay); font: 400 clamp(48px, 6vw, 70px)/1.2 var(--serif); }
 .booking-duration { margin: 18px 0 32px; color: var(--muted); font-size: 16px; }
 .booking-payment { display: grid; justify-items: start; gap: 8px; width: fit-content; margin: 0 0 40px; }
@@ -536,6 +536,13 @@ img { max-width: 100%; display: block; }
   background-size: cover;
 }
 @media (max-width: 640px) { .faq-abstract-hero { background-image: linear-gradient(rgba(247, 243, 234, .94), rgba(247, 243, 234, .79)), url('/images/method-abstract.png'); background-position: 65% center; } }
+
+.booking-page-hero {
+  background-image: linear-gradient(90deg, rgba(247, 243, 234, .97) 0%, rgba(247, 243, 234, .91) 54%, rgba(247, 243, 234, .42) 100%), url('/images/method-abstract.png');
+  background-position: center;
+  background-size: cover;
+}
+@media (max-width: 640px) { .booking-page-hero { background-image: linear-gradient(rgba(247, 243, 234, .94), rgba(247, 243, 234, .78)), url('/images/method-abstract.png'); background-position: 68% center; } }
 
 .how-works-page-hero {
   background-image: linear-gradient(90deg, rgba(247, 243, 234, .96) 0%, rgba(247, 243, 234, .87) 53%, rgba(247, 243, 234, .38) 100%), url('/images/how-we-work.png');

@@ -211,18 +211,10 @@ export function ServiceCard({ language = 'EN' }: { language?: Language }) {
         <article className="service-session-option service-session-option-primary">
           <div className="service-session-heading">
             <ServiceIcon name="clock" />
-            <div><h2>{isBulgarian ? 'Първа сесия' : 'First session'}</h2><p>{isBulgarian ? '60 минути · за нови клиенти' : '60 minutes · for new clients'}</p></div>
-            <strong>{isBulgarian ? '65 €' : '€65'}</strong>
+            <div><h2>{isBulgarian ? 'Индивидуална сесия' : 'Individual session'}</h2><p>{isBulgarian ? '60 минути' : '60 minutes'}</p></div>
+            <strong>{isBulgarian ? '70 €' : '€70'}</strong>
           </div>
-          <BookingButton className="service-session-button">{isBulgarian ? 'Запазете първа сесия' : 'Book first session'}</BookingButton>
-        </article>
-        <article className="service-session-option">
-          <div className="service-session-heading">
-            <ServiceIcon name="clock" />
-            <div><h2>{isBulgarian ? 'Последваща сесия' : 'Follow-up session'}</h2><p>{isBulgarian ? '45 минути · за настоящи клиенти' : '45 minutes · for returning clients'}</p></div>
-            <strong>{isBulgarian ? '50 €' : '€50'}</strong>
-          </div>
-          <BookingButton className="service-session-button service-session-button-outline">{isBulgarian ? 'Запазете последваща сесия' : 'Book follow-up session'}</BookingButton>
+          <BookingButton className="service-session-button">{isBulgarian ? 'Запазете сесия' : 'Book session'}</BookingButton>
         </article>
         <aside className="service-session-note">
           <ServiceIcon name="calendar" />
@@ -257,7 +249,7 @@ export function SetmoreBookingPanel({ language = 'EN' }: { language?: Language }
           <span>{isBulgarian ? 'Сканирайте за записване' : 'Scan to book'}</span>
         </a>
       </div>
-      <p className="booking-availability">{isBulgarian ? 'Понеделник и събота, от 10:00 до 17:00 ч. (EET - Sofia). Първата сесия продължава 60 минути, а всяка последваща — 45 минути. Ако се намирате в друга часова зона, моля, имайте предвид, че посочените часове в букинг страницата са по централноевропейско време.' : 'Available Mondays and Saturdays, 09:00–16:00 CET/CEST (Europe/Zurich). The first session lasts 60 minutes; follow-up sessions last 45 minutes. If you are in another time zone, please note that these are Central European local times and adjust for daylight saving changes.'}</p>
+      <p className="booking-availability">{isBulgarian ? 'Понеделник и събота, от 10:00 до 17:00 ч. (EET - Sofia). Сесията продължава 60 минути и струва 70 €. Ако се намирате в друга часова зона, моля, имайте предвид, че посочените часове в букинг страницата са по централноевропейско време.' : 'Available Mondays and Saturdays, 09:00–16:00 CET/CEST (Europe/Zurich). The session lasts 60 minutes and costs €70. If you are in another time zone, please note that these are Central European local times and adjust for daylight saving changes.'}</p>
     </div>
   )
 }
