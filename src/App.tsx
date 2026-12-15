@@ -13,6 +13,8 @@ import BgEightCupsBetweenArticle from './BgEightCupsBetweenArticle'
 import SkeletonMaidenArticle from './SkeletonMaidenArticle'
 import BgSkeletonMaidenArticle from './BgSkeletonMaidenArticle'
 import ThreeOfSwordsArticle from './ThreeOfSwordsArticle'
+import TwoOfCupsArticle from './TwoOfCupsArticle'
+import BgTwoOfCupsArticle from './BgTwoOfCupsArticle'
 
 const LANGUAGE_PREFERENCE_KEY = 'preferred-language'
 
@@ -62,8 +64,16 @@ export default function App() {
     if (language === null) return
     const isSkeletonMaidenArticle = location.pathname === '/insights/skeleton-and-maiden-transformation'
     const isThreeOfSwordsArticle = location.pathname === '/insights/three-of-swords-truth-breaks-through'
+    const isTwoOfCupsArticle = location.pathname === '/insights/two-of-cups-psychological-vessel'
     document.documentElement.lang = language === 'BG' ? 'bg' : language === 'DE' ? 'de' : 'en'
-    const article = isThreeOfSwordsArticle
+    const article = isTwoOfCupsArticle
+      ? {
+          title: language === 'BG' ? 'Двойка чаши: психологическият съд и тайната на онова, което носим' : 'The Two of Cups: The Psychological Vessel and the Mystery of What We Hold',
+          description: language === 'BG'
+            ? 'Изследвайте Двойка чаши като символ на способността ни да приемаме, удържаме и придаваме форма на вътрешните преживявания и емоционалната близост.'
+            : 'Explore the Two of Cups as a symbol of our capacity to receive, contain and give shape to inner experience and emotional connection.',
+        }
+      : isThreeOfSwordsArticle
       ? {
           title: language === 'BG' ? 'Тройка мечове: когато истината излезе наяве' : 'The Three of Swords: When the Truth Breaks Through',
           description: language === 'BG'
@@ -135,7 +145,9 @@ export default function App() {
     setMeta('meta[property="og:locale"]', 'content', language === 'BG' && !isThreeOfSwordsArticle ? 'bg_BG' : 'en_US')
     setMeta('meta[name="twitter:title"]', 'content', pageTitle)
     setMeta('meta[name="twitter:description"]', 'content', pageDescription)
-    const articleImage = isThreeOfSwordsArticle
+    const articleImage = isTwoOfCupsArticle
+      ? { src: '/images/two-of-cups-psychological-vessel.png', alt: 'Two figures face each other, each holding a cup, as a flowering plant grows between them' }
+      : isThreeOfSwordsArticle
       ? { src: '/images/three-of-swords-botanical-heart-and-swords.png', alt: 'A botanical heart pierced by three swords among red leaves and a pale blossom' }
       : isEightOfCupsArticle
       ? { src: '/images/eight-of-cups-moonlit-journey.jpg', alt: 'Original illustration of eight cups and a winding path beneath the moon' }
@@ -185,6 +197,7 @@ export default function App() {
           <Route element={language === 'BG' ? <BgEightOfCupsArticle /> : <EightOfCupsArticle />} path="/insights/eight-of-cups-psychic-investment" />
           <Route element={language === 'BG' ? <BgEightCupsBetweenArticle /> : <EightCupsBetweenArticle />} path="/insights/eight-of-cups-between-identities" />
           <Route element={<ThreeOfSwordsArticle language={language === 'BG' ? 'BG' : 'EN'} />} path="/insights/three-of-swords-truth-breaks-through" />
+          <Route element={language === 'BG' ? <BgTwoOfCupsArticle /> : <TwoOfCupsArticle />} path="/insights/two-of-cups-psychological-vessel" />
           <Route element={language === 'BG' ? <BgSkeletonMaidenArticle /> : <SkeletonMaidenArticle />} path="/insights/skeleton-and-maiden-transformation" />
           <Route element={language === 'BG' ? <BgFAQPage /> : <FAQPage />} path="/faq" />
           <Route element={language === 'BG' ? <BgBookingPage /> : <BookingPage />} path="/book-a-session" />

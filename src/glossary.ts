@@ -51,6 +51,10 @@ export const glossary = {
     en: 'These are Jung’s historically gendered terms for figures or patterns associated with the unconscious and a person’s relation to inner otherness. They need careful context: they are not universal facts about gender or sexuality, and later Jungian writers have reinterpreted them.',
     bg: 'Това са исторически обвързани с пола понятия на Юнг за образи или модели, свързани с несъзнаваното и отношението на човека към вътрешната различност. Те изискват контекст: не са универсални факти за пола или сексуалността и по-късни юнгиански автори ги преосмислят.',
   },
+  containment: {
+    en: 'In Bion’s psychoanalytic theory, containment describes a process in which overwhelming emotional experience is received and made more thinkable within a relationship. It does not mean suppressing or removing the feeling.',
+    bg: 'В психоаналитичната теория на Биън контейнирането описва процес, при който непосилното емоционално преживяване се приема и става по-достъпно за осмисляне в рамките на една връзка. Това не означава потискане или премахване на чувството.',
+  },
   wolffMother: {
     en: 'In Toni Wolff’s historically situated model, the Mother describes an orientation towards nurturing, protecting and fostering growth. This is a reflective lens, not a universal role or prescription for women.',
     bg: 'В исторически обусловения модел на Тони Волф Майката описва ориентация към грижа, закрила и подкрепа на развитието. Това е перспектива за размисъл, а не универсална роля или предписание за жените.',

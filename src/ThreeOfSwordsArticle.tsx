@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookingCTA, GlossaryTerm } from './components'
+import { ArticleDate, BookingCTA, GlossaryTerm } from './components'
 
 function CardFigure({ alt, caption, className = '', src }: { alt: string; caption: string; className?: string; src: string }) {
   return (
@@ -37,6 +37,7 @@ export default function ThreeOfSwordsArticle({ language = 'EN' }: { language?: '
       </header>
 
       <article className="article-body wrap three-swords-article">
+        <ArticleDate date="2026-12-15" language={language} />
         {isBulgarian ? (
           <>
             <p>Тройка мечове често се тълкува като карта на разбитото сърце, предателството и емоционалната болка. Познатият образ на сърце, пронизано от три меча, почти неизбежно ни насочва към въпросите на сърцето. Но това тълкуване може да бъде ограничено. Понякога забравяме, че в таро боята мечове представя преди всичко умствената сфера: нашите мисли, убеждения, възприятия, допускания и историите, чрез които осмисляме себе си и света.</p>
