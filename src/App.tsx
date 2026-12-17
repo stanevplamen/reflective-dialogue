@@ -15,6 +15,8 @@ import BgSkeletonMaidenArticle from './BgSkeletonMaidenArticle'
 import ThreeOfSwordsArticle from './ThreeOfSwordsArticle'
 import TwoOfCupsArticle from './TwoOfCupsArticle'
 import BgTwoOfCupsArticle from './BgTwoOfCupsArticle'
+import NinePentaclesSnailArticle from './NinePentaclesSnailArticle'
+import BgNinePentaclesSnailArticle from './BgNinePentaclesSnailArticle'
 
 const LANGUAGE_PREFERENCE_KEY = 'preferred-language'
 
@@ -199,6 +201,7 @@ export default function App() {
           <Route element={<ThreeOfSwordsArticle language={language === 'BG' ? 'BG' : 'EN'} />} path="/insights/three-of-swords-truth-breaks-through" />
           <Route element={language === 'BG' ? <BgTwoOfCupsArticle /> : <TwoOfCupsArticle />} path="/insights/two-of-cups-psychological-vessel" />
           <Route element={language === 'BG' ? <BgSkeletonMaidenArticle /> : <SkeletonMaidenArticle />} path="/insights/skeleton-and-maiden-transformation" />
+          <Route element={language === 'BG' ? <BgNinePentaclesSnailArticle /> : <NinePentaclesSnailArticle />} path="/insights/nine-of-pentacles-wisdom-of-the-snail" />
           <Route element={language === 'BG' ? <BgFAQPage /> : <FAQPage />} path="/faq" />
           <Route element={language === 'BG' ? <BgBookingPage /> : <BookingPage />} path="/book-a-session" />
           <Route element={language === 'BG' ? <BgHomePage /> : <HomePage />} path="*" />
